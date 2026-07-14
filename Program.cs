@@ -8,7 +8,26 @@ public class Program
 {
     public static async Task Main()
     {
+        await EnterDungeon();
         await SearchDungeon();
+    }
+    public static async Task EnterDungeon()
+    {
+        int[] hallwayTiles = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+        List<int> trappedTiles = new List<int> { 3, 7};
+        Console.WriteLine("Before you can enter the dungeon,");
+        Console.WriteLine("you must get passed a trapped hallway.");
+        for (int i = 0; i < hallwayTiles.Length; i++)
+        {
+            await Task.Delay(1500);
+            if (hallwayTiles[i] == trappedTiles[0] || hallwayTiles[i] == trappedTiles[1])
+            {
+                Console.WriteLine($"Tile {hallwayTiles[i]} is trapped! Skipping.");
+                continue;
+            }
+            Console.WriteLine($"Stepping on tile {i + 1}.");
+        }
+
     }
     public static async Task SearchDungeon()
     {
