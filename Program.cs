@@ -14,13 +14,14 @@ public class Program
     public static async Task EnterDungeon()
     {
         int[] hallwayTiles = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-        List<int> trappedTiles = new List<int> { 3, 7};
+        List<int> trappedTiles = RandomTrapTiles(hallwayTiles);
+        trappedTiles.Sort();
         Console.WriteLine("Before you can enter the dungeon,");
         Console.WriteLine("you must get passed a trapped hallway.");
         for (int i = 0; i < hallwayTiles.Length; i++)
         {
             await Task.Delay(1500);
-            if (hallwayTiles[i] == trappedTiles[0] || hallwayTiles[i] == trappedTiles[1])
+            if (trappedTiles.Contains(hallwayTiles[i]))
             {
                 Console.WriteLine($"Tile {hallwayTiles[i]} is trapped! Skipping.");
                 continue;
@@ -28,6 +29,16 @@ public class Program
             Console.WriteLine($"Stepping on tile {i + 1}.");
         }
 
+    }
+    public static List<int> RandomTrapTiles(int[] totalHallwayTiles)
+    {
+        Random rnd = new Random();
+        List<int> randomTiles = new List<int>();
+        for (int i = 0; i < rnd.Next(2,4); i++)
+        {
+            randomTiles.Add(rnd.Next(1, totalHallwayTiles.Length+1));
+        }
+        return randomTiles;
     }
     public static async Task SearchDungeon()
     {
@@ -52,7 +63,7 @@ public class Program
     public static int RandomTreasureRoom()
     {
         Random rnd = new Random();
-        int randomRoom = rnd.Next(1, 10);
+        int randomRoom = rnd.Next(1, 11);
         return randomRoom;
     }
 }
